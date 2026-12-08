@@ -136,7 +136,12 @@ describe("API routes", () => {
       "utf8",
     );
     assert.ok(route.includes("params"));
-    assert.ok(route.includes("Access-Control-Allow-Origin"));
+    assert.ok(route.includes("CORS_HEADERS"));
+    const cors = readFileSync(
+      path.join(root, "src/app/lib/cors.ts"),
+      "utf8",
+    );
+    assert.ok(cors.includes("Access-Control-Allow-Origin"));
     assert.ok(route.includes("OPTIONS"));
     assert.ok(route.includes("count"));
     assert.ok(route.includes("curriculum"));
@@ -152,7 +157,12 @@ describe("API routes", () => {
       "utf8",
     );
     assert.ok(route.includes("totalLevels"));
-    assert.ok(route.includes("Access-Control-Allow-Origin"));
+    assert.ok(route.includes("CORS_HEADERS"));
+    const cors = readFileSync(
+      path.join(root, "src/app/lib/cors.ts"),
+      "utf8",
+    );
+    assert.ok(cors.includes("Access-Control-Allow-Origin"));
   });
 
   it("homepage is API docs, not the create-next-app scaffold", () => {
